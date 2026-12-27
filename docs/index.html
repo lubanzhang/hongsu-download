@@ -1,0 +1,123 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#0d1117">
+  <title>鸿速穿梭 · 官方下载中心</title>
+  <style>
+    :root{--bg:#0d1117;--panel:#151b24;--panel2:#1b2330;--line:#2a3444;--text:#f4efe4;--muted:#9aa7b5;--gold:#c9a86a;--gold2:#e1c48b;--ok:#63d6a5}
+    *{box-sizing:border-box} body{margin:0;background:radial-gradient(1000px 600px at 75% -10%,#1c2a28 0,#0d1117 58%);color:var(--text);font:15px/1.7 -apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif;min-height:100vh}
+    .wrap{max-width:1080px;margin:0 auto;padding:28px 20px 70px}
+    header{display:flex;align-items:center;justify-content:space-between;gap:16px;margin-bottom:54px}
+    .brand{display:flex;align-items:center;gap:12px;font-weight:700;letter-spacing:.04em}
+    .mark{width:42px;height:42px;border-radius:50%;display:grid;place-items:center;background:linear-gradient(145deg,#2b2118,#0c0e12);border:1px solid #56452c;color:var(--gold2);font:700 21px/1 "Times New Roman",serif;box-shadow:0 0 28px #c9a86a22}
+    .brand small{display:block;font-weight:400;color:var(--muted);font-size:10px;letter-spacing:.18em}
+    .eyebrow{color:var(--gold);font-size:12px;letter-spacing:.2em}
+    h1{font-size:clamp(32px,5vw,56px);line-height:1.15;margin:12px 0 14px;font-weight:700}
+    h1 span{color:var(--gold2)}
+    .lead{max-width:620px;color:var(--muted);font-size:16px;margin:0 0 30px}
+    .hero{display:grid;grid-template-columns:1.15fr .85fr;gap:34px;align-items:center;margin-bottom:44px}
+    .device-card{background:linear-gradient(160deg,#202936,#131820);border:1px solid var(--line);border-radius:18px;padding:22px;box-shadow:0 28px 80px #0008}
+    .device-card .label{color:var(--muted);font-size:12px}
+    .device-name{font-size:20px;font-weight:700;margin:4px 0 2px}
+    .device-hint{color:var(--muted);font-size:12px;min-height:22px}
+    .download{display:flex;justify-content:center;gap:8px;align-items:center;margin:20px 0 12px;padding:13px 18px;border-radius:10px;background:linear-gradient(120deg,var(--gold),#a7834f);color:#14100a;text-decoration:none;font-weight:800;transition:.2s}
+    .download:hover{filter:brightness(1.12);transform:translateY(-1px)} .download.disabled{opacity:.45;pointer-events:none;filter:grayscale(.5)}
+    .secondary{display:block;text-align:center;color:var(--muted);font-size:12px;text-decoration:none;margin-top:10px}
+    .secondary:hover{color:var(--gold2)}
+    .grid{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-top:12px}
+    .tab{appearance:none;cursor:pointer;text-align:left;background:var(--panel);border:1px solid var(--line);color:var(--text);border-radius:12px;padding:14px;transition:.18s}
+    .tab:hover{border-color:#7b6644;background:#1a2330}.tab.active{border-color:var(--gold);background:#242014;box-shadow:inset 0 0 0 1px #c9a86a33}
+    .tab b{display:block;font-size:15px}.tab span{color:var(--muted);font-size:11px}
+    .section-title{font-size:22px;margin:40px 0 14px}.muted{color:var(--muted)}
+    .info{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+    .info div{background:#111720;border:1px solid #222d3b;border-radius:12px;padding:16px}.info b{display:block;margin-bottom:4px}.info p{margin:0;color:var(--muted);font-size:12px}
+    footer{margin-top:48px;border-top:1px solid var(--line);padding-top:18px;color:#748191;font-size:12px;display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
+    a{color:var(--gold2)} @media(max-width:760px){header{margin-bottom:34px}.hero{grid-template-columns:1fr;gap:20px}.grid{grid-template-columns:1fr 1fr}.info{grid-template-columns:1fr}h1{font-size:38px}}
+  </style>
+</head>
+<body>
+<main class="wrap">
+  <header>
+    <div class="brand"><div class="mark">H</div><div>鸿速穿梭<small>HONGSU VPN</small></div></div>
+    <div class="eyebrow">官方下载中心</div>
+  </header>
+
+  <section class="hero">
+    <div>
+      <div class="eyebrow">一个入口 · 多端畅享</div>
+      <h1>让每一次连接，<br><span>都更快一步。</span></h1>
+      <p class="lead">请选择你的设备。下载安装后，使用同一个鸿速穿梭账号登录，会员权益与时长自动同步。</p>
+      <div class="grid" id="platformTabs">
+        <button class="tab active" data-platform="mac-arm">💻<b>Mac M 系列</b><span>Apple Silicon</span></button>
+        <button class="tab" data-platform="mac-intel">💻<b>Mac Intel</b><span>Intel 芯片</span></button>
+        <button class="tab" data-platform="windows">🪟<b>Windows</b><span>Windows 10 / 11</span></button>
+        <button class="tab" data-platform="android">📱<b>Android</b><span>安卓手机 / 平板</span></button>
+      </div>
+    </div>
+    <aside class="device-card">
+      <div class="label">当前选择</div>
+      <div class="device-name" id="deviceName">Mac M 系列专用版</div>
+      <div class="device-hint" id="deviceHint">Apple Silicon · 推荐 M1 / M2 / M3 / M4 及更新机型</div>
+      <a class="download" id="downloadBtn" href="#" rel="noopener">下载安装包</a>
+      <a class="secondary" id="historyLink" href="https://github.com/lubanzhang/hongsu-download/releases" rel="noopener">查看历史版本</a>
+      <a class="secondary" href="https://github.com/lubanzhang/hongsu-download" rel="noopener">GitHub 下载仓库</a>
+    </aside>
+  </section>
+
+  <h2 class="section-title">选择适合你的版本</h2>
+  <p class="muted">网页会识别你的操作系统；Mac 设备请按芯片选择，不确定时优先选 M 系列，或查看「关于本机」确认。</p>
+
+  <h2 class="section-title">安装与使用</h2>
+  <div class="info">
+    <div><b>1. 下载安装</b><p>下载对应安装包，打开后按提示安装。首次运行请允许系统网络权限。</p></div>
+    <div><b>2. 登录账号</b><p>统一账号支持多端登录，会员、免费时长、邀请奖励在后台自动同步。</p></div>
+    <div><b>3. 一键连接</b><p>选择「智能分流」或「自动选择」，断开后自动恢复系统网络。</p></div>
+  </div>
+
+  <footer>
+    <span>鸿速穿梭 · 官方下载中心</span>
+    <span>iOS 版本通过 App Store / TestFlight 提供</span>
+  </footer>
+</main>
+<script>
+  // 资源名固定后，/releases/latest/download/<asset> 会自动指向最新的正式版本。
+  const REPO = "https://github.com/lubanzhang/hongsu-download";
+  const ASSETS = {
+    "mac-arm": { name: "Mac M 系列专用版", hint: "Apple Silicon · 推荐 M1 / M2 / M3 / M4 及更新机型", file: "HongSu-Mac-arm64.dmg", label: "下载 Mac M 系列版", ready: true },
+    "mac-intel": { name: "Mac Intel 专用版", hint: "Intel 芯片 · 适用于较旧的 Intel Mac", file: "HongSu-Mac-x64.dmg", label: "Mac Intel 版即将上线", ready: false },
+    "windows": { name: "Windows 客户端", hint: "Windows 10 / 11 · 64 位", file: "HongSu-Windows-x64.exe", label: "Windows 版即将上线", ready: false },
+    "android": { name: "Android 客户端", hint: "安卓手机与平板 · APK 安装包", file: "HongSu-Android.apk", label: "Android 版即将上线", ready: false }
+  };
+  const tabs = [...document.querySelectorAll("#platformTabs .tab")];
+  const nameEl = document.getElementById("deviceName"), hintEl = document.getElementById("deviceHint");
+  const btn = document.getElementById("downloadBtn");
+  let current = "mac-arm";
+  function select(platform, shouldScroll = false) {
+    if (!ASSETS[platform]) return;
+    current = platform;
+    const a = ASSETS[platform];
+    tabs.forEach(t => t.classList.toggle("active", t.dataset.platform === platform));
+    nameEl.textContent = a.name; hintEl.textContent = a.hint + (a.ready ? "" : " · 即将上线");
+    btn.textContent = a.label; btn.href = a.ready ? `${REPO}/releases/latest/download/${a.file}` : "#";
+    btn.classList.toggle("disabled", !a.ready);
+    if (shouldScroll) document.querySelector(".device-card").scrollIntoView({ behavior: "smooth", block: "center" });
+  }
+  tabs.forEach(t => t.addEventListener("click", () => select(t.dataset.platform)));
+  function detect() {
+    const ua = navigator.userAgent || "", platform = navigator.platform || "";
+    if (/Android/i.test(ua)) return "android";
+    if (/Windows/i.test(ua)) return "windows";
+    if (/Macintosh|Mac OS X/i.test(ua)) {
+      // 浏览器无法稳定读取 Apple Silicon 标识；优先展示 M 系列，Intel 用户可手动切换。
+      return (platform.includes("Intel") && /Intel Mac/i.test(ua)) ? "mac-intel" : "mac-arm";
+    }
+    return "mac-arm";
+  }
+  select(detect());
+  const params = new URLSearchParams(location.search);
+  if (params.get("platform")) select(params.get("platform"));
+</script>
+</body>
+</html>
