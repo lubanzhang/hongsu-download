@@ -1,0 +1,14 @@
+{
+ "version": 1,
+ "updatedAt": 1798447398,
+ "files": {
+  "curated25.yaml": {
+   "sha256": "b3eb1ae6a4f45bb6253aac60c2bfd9202e11eab0d9c1270d72009c02ad85d1b0",
+   "url": "https://raw.githubusercontent.com/lubanzhang/hongsu-download/main/nodes/curated25.yaml"
+  },
+  "curated30_backup.yaml": {
+   "sha256": "b4c730da02f579c84ed3f08d9fe1cf4ce102b4f9f46a9401e7216b055a6fbee3",
+   "url": "https://raw.githubusercontent.com/lubanzhang/hongsu-download/main/nodes/curated30_backup.yaml"
+  }
+ }
+}
