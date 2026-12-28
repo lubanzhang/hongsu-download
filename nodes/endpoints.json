@@ -1,0 +1,12 @@
+{
+ "version": 1,
+ "updatedAt": 1798448072,
+ "api": [
+  "https://hongsu-api-production.up.railway.app"
+ ],
+ "download": [
+  "https://github.com/lubanzhang/hongsu-download/releases/download/v1.0.0/HongSu-Mac-arm64.dmg",
+  "https://ghproxy.net/https://github.com/lubanzhang/hongsu-download/releases/download/v1.0.0/HongSu-Mac-arm64.dmg",
+  "https://gh-proxy.com/https://github.com/lubanzhang/hongsu-download/releases/download/v1.0.0/HongSu-Mac-arm64.dmg"
+ ]
+}
